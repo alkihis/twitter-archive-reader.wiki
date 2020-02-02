@@ -49,7 +49,6 @@ Events occurs on group conversations, like the conversation name change or a par
 To iterate on messages with events, use `Conversation.events(true)` generator.
 Learn more about direct message events in 
 [Browsing a single DM conversation](./Browsing-a-single-DM-conversation).
-// TODO refresh this page ^ !
 
 
 ## Archive read event system
