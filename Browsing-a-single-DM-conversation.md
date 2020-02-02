@@ -141,7 +141,7 @@ Events are things created in group conversations in order to reflect things happ
 It includes conversation name change, participant join and leave, etc.
 
 You can see events that happen **before** and **after** a single message with properties `.events.before` and `.events.after`.
-If any event exists after or before a DM, property `.events` will not be defined.
+If there isn't any event that exists after or before a DM, property `.events` will not be defined.
 
 In `.events.before` and `.events.after`, events are grouped by categories.
 See interface `DirectMessageEventsContainer` in `types/GDPRDMs.ts` file in order to see them and have a description of every available property.
