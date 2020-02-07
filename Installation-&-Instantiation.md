@@ -79,17 +79,6 @@ new TwitterArchive(
   file: AcceptedZipSources,
   options: TwitterArchiveLoadOptions = {
     /**
-     * In Twitter GDPR archives v2, tweet and dm images are in ZIP archives inside the ZIP.
-     * If `true`, TwitterArchive will extract its content in RAM to allow the usage of images.
-     * If `false`, DMs images will be unavailable.
-     * If `undefined`, Twitter will extract in RAM in browser mode, and leave the ZIP untouched in Node.js.
-     * 
-     * If you want to load the DM image ZIP present in the archive when you want, 
-     * use `.loadArchivePart({ current_dm_images: true })`. 
-     * **Please note that `keep_loaded` should be set to `true` to use this method !**
-     */
-    load_images_in_zip: boolean? = undefined,
-    /**
      * Indicate if you want to parse ad data at build time (default=false).
      * 
      * If you want to differate, you can load ad data later with `.loadArchivePart({ current_ad_archive: true })`.
