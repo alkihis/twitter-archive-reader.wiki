@@ -21,6 +21,7 @@ You can parse it safely (format may vary) with exported function `parseTwitterDa
 Those properties will be filled or defined only if `archive.is_gdpr === true`.
 
 - `.profile_img_url: string`: If user have a profile picture, it will be here.
+- `.profile_banner_url: string`: If user have a profile banner image, it will be here.
 - `.email_address: string`: User current email address.
 - `.phone_number: string`: If user have registred a phone number on Twitter, it will be here.
 - `.verified: boolean`: True if user is verified on Twitter (the blue check on the profile).
