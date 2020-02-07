@@ -24,16 +24,15 @@ Some properties are restricted for the GDPR archive.
 - `.followings`: Set of followings user IDs.
 - `.moments`: Moments created by the user.
 - `.lists`: Registred/Created lists of the user.
-- `.medias`: Access the `MediaArchive` instance.
-
+- `.medias`: Access to medias folders through `MediaArchive` instance.
 - `.ads`: Access to the `AdArchive` instance. **By default, ad data is not constructed to save time and memory. To use this container, please add `build_ad_archive: true` in constructor options, or call `.loadArchivePart({ current_ad_archive: true })`**.
   
 Utilities:
 
-- `.releaseZip()`: If you don't need ZIP anymore, you can unload it here. It may free memory.
+- `.releaseZip()`: If you don't need ZIP anymore, you can unload it here. It will free memory.
 
 
 ## Continue
 
-Next page is [User data](https://github.com/alkihis/twitter-archive-reader/wiki/User-data).
+Next page is [User data](./User-data).
 
