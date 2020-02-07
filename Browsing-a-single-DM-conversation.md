@@ -7,9 +7,22 @@ Note that some filtering methods returns a `SubConversation` object, that expose
 `Conversation` give access to included some `LinkedDirectMessage`, that hold the data of one message.
 Detail of the interface is given at the end of this page.
 
+## Get all the messages in the conversation
+
 - `Conversation.all: LinkedDirectMessage[]`
 
 Basic access to every direct message stored in current `Conversation`.
+
+```ts
+const messages: LinkedDirectMessage[] = conversation.all;
+
+console.log("There is", messages.length, "messages here.");
+```
+
+## Get a part of the conversation
+
+The following methods returns a `SubConversation` object, that implements
+most of the methods of a `Conversation`.
 
 - `Conversation.find(query: RegExp): SubConversation`
 
@@ -41,6 +54,8 @@ Find direct messages send between two dates. Return a filtered conversation.
 conversation.between(new Date("2019-01-01"), new Date("2019-02-04"));
 ```
 
+## Get context around one direct message
+
 - `Conversation.around(id: string, context?: number)`
 
 Find context around a direct message. Returns a object containing the n-before and the n-after messages asked with *context*.
@@ -55,9 +70,9 @@ conversation.around("19472928432");
 }
 ```
 
-- `Symbol.iterator`
+## Iterator over messages
 
-Instances of `Conversation` are iterable.
+Instances of `Conversation` and `SubConversation` are iterable.
 
 ```ts
 for (const message of conversation) {
@@ -65,7 +80,7 @@ for (const message of conversation) {
 }
 ```
 
-- Chaining
+## Chaining
 
 You can chain methods that returns `SubConversation` objects.
 
@@ -78,6 +93,8 @@ conversation
   .between(new Date("2019-01-01"), new Date("2019-02-01"))
   .recipient(["MY_USER_1", "MY_USER_2"]);
 ```
+
+## `Conversation`-like object properties
 
 - `Conversation.index: ConversationIndex`
 
