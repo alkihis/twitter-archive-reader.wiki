@@ -24,14 +24,13 @@ Some properties are restricted for the GDPR archive.
 - `.followings`: Set of followings user IDs.
 - `.moments`: Moments created by the user.
 - `.lists`: Registred/Created lists of the user.
+- `.medias`: Access the `MediaArchive` instance.
 
 - `.ads`: Access to the `AdArchive` instance. **By default, ad data is not constructed to save time and memory. To use this container, please add `build_ad_archive: true` in constructor options, or call `.loadArchivePart({ current_ad_archive: true })`**.
-
-- `.is_dm_images_available`: True if you have access to DM images. If this returns false, you might need to call `.loadArchivePart({ current_dm_images: true })` in order to get images to work.
   
 Utilities:
 
-- `.releaseZip()`: If you don't need ZIP anymore, you can unload it here. It will free memory.
+- `.releaseZip()`: If you don't need ZIP anymore, you can unload it here. It may free memory.
 
 
 ## Continue
