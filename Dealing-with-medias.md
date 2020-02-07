@@ -17,6 +17,13 @@ await archive.ready();
 const medias = archive.medias;
 ```
 
+## Check if your archive does have medias
+
+You can rapidly check if your archive has medias in it with the `.has_medias` property.
+It will return `true` if you can access some medias.
+
+If this property is `false`, every call to file getter methods will be rejected with an `Error` containing `"File not found"`.
+
 ## Warning 
 In archives made between **June 2019** and **December 2019**, media files were zipped inside the archive.
 In this case, `twitter-archive-reader` must extract the ZIP from the original archive to read its content.
