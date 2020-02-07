@@ -129,6 +129,16 @@ Fires when direct messages files are **about to be read**.
 Fires when misc infos (favorites, moments...) are **about to be read**.
 *This event does not fire when a classic archive is given*.
 
+#### read
+
+Fires when every listen event from now that happens is fired.
+
+```ts
+archive.events.on('read', ({ step }) => {
+  console.log("Archive is at read step", step);
+});
+```
+
 #### ready
 
 Fires when the reading process is over. 
