@@ -83,7 +83,13 @@ Example:
 Simple object associating `Tweet ID => PartialTweet` for all available tweets in the archive.
 
 ## Manipulation / helpers
-Static methods inside of `TweetArchive` class, to help you for manipulating tweets. 
+Static methods inside of `TwitterHelpers` module, to help you for manipulating tweets. 
+
+```ts
+import { TwitterHelpers } from 'twitter-archive-reader';
+
+TwitterHelpers.dateFromTweet(tweet); // => Date
+``` 
 
 - `dateFromTweet(tweet: PartialTweet): Date`
 
