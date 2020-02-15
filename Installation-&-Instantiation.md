@@ -79,11 +79,23 @@ new TwitterArchive(
   file: AcceptedZipSources,
   options: TwitterArchiveLoadOptions = {
     /**
-     * Indicate if you want to parse ad data at build time (default=false).
+     * Specify if you want to ignore a specific part of archive, for performance or memory reasons.
      * 
-     * If you want to differate, you can load ad data later with `.loadArchivePart({ current_ad_archive: true })`.
+     * Available parts are in `ArchiveReadPart` type.
+     * 
+     * By default, all parts are imported from archive.
+     * If you want to ignore every part, you can specify `"*"` in the part array.
+     * 
+     * **Profile and account data is always parsed.**
+     * 
+     * ```ts
+     * type ArchiveReadPart = "tweet" | "dm" | "follower" | "following" | "mute" | "block" | "favorite" | "list" | "moment" | "ad";
+     * ```
+     *
+     * To manually load a part after archive has been loaded, use `.initArchivePart()` method.
+     * Please don't initialize a part twice, it could lead to vicious bugs !
      */
-    build_ad_archive?: boolean = false
+    ignore?: (ArchiveReadPart | "*")[],
   }
 )
 ```
