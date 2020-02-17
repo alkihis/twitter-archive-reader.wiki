@@ -25,7 +25,7 @@ Some properties are restricted for the GDPR archive.
 - `.moments`: Moments created by the user.
 - `.lists`: Registred/Created lists of the user.
 - `.medias`: Access to medias folders through `MediaArchive` instance.
-- `.ads`: Access to the `AdArchive` instance. **By default, ad data is not constructed to save time and memory. To use this container, please add `build_ad_archive: true` in constructor options, or call `.loadArchivePart({ current_ad_archive: true })`**.
+- `.ads`: Access to the `AdArchive` instance.
   
 Utilities:
 
