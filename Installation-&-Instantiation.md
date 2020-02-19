@@ -115,8 +115,8 @@ Available parts are defined in `ArchiveReadPart` type.
 type ArchiveReadPart = "tweet" | "dm" | "follower" | "following" | "mute" | "block" | "favorite" | "list" | "moment" | "ad";
 ```
 
-**Note: User informations are always fully loaded and parsed if available in archive.**
-**Those kind of information is light and should not cause any problem.**
+***Note: User informations are always fully loaded and parsed if available in archive.***
+***Those kind of information is light and should not cause any problem.***
 
 ```ts
 // Instanciate without direct messages and ads
@@ -141,7 +141,7 @@ const archive = new TwitterArchive('filename.zip', {
 If you skip parts in archive initialization, you can manually parse them with the `.initArchivePart()` method.
 Each parameter of this method is a `ArchiveReadPart`.
 
-**Take care of not loading a part twice ! It could lead to unexpected side effects.**
+***Take care of not loading a part twice ! It could lead to unexpected side effects.***
 
 ```ts
 // Skip everything except the tweets
