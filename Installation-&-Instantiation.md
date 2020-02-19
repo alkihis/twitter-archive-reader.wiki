@@ -100,6 +100,66 @@ new TwitterArchive(
 )
 ```
 
+### Read an archive step by step
+
+Since `6.0.0`, you can control which part of archive is loaded during initial archive load, then decide which part to read.
+
+#### Ignore parts during initialization
+
+By default, every part of archive is fully loaded and constructed into data structures.
+
+You can **ignore** specific parts with the `options.ignore` parameter of `TwitterArchive` constructor.
+
+Available parts are defined in `ArchiveReadPart` type.
+```ts
+type ArchiveReadPart = "tweet" | "dm" | "follower" | "following" | "mute" | "block" | "favorite" | "list" | "moment" | "ad";
+```
+
+**Note: User informations are always fully loaded and parsed if available in archive.**
+**Those kind of information is light and should not cause any problem.**
+
+```ts
+// Instanciate without direct messages and ads
+const archive = new TwitterArchive('filename.zip', {
+  ignore: ['ad', 'dm']
+});
+```
+
+#### Ignore all parts
+
+You can initialize a instance without loading any data, **except user informations**.
+Just specify `'*'` in `options.ignore` array.
+
+```ts
+const archive = new TwitterArchive('filename.zip', {
+  ignore: ['*']
+});
+```
+
+#### Manually initialize a part
+
+If you skip parts in archive initialization, you can manually parse them with the `.initArchivePart()` method.
+Each parameter of this method is a `ArchiveReadPart`.
+
+**Take care of not loading a part twice ! It could lead to unexpected side effects.**
+
+```ts
+// Skip everything except the tweets
+const archive = new TwitterArchive('filename.zip', {
+  ignore: ['dm', 'ad', 'follower', 'following', 'block', 'favorite', 'list', 'moment']
+});
+
+await archive.ready();
+
+// ...
+// Later
+
+// We want access to direct messages and ad data now
+await archive.initArchivePart("dm", "ad");
+
+// Ready to access them !
+```
+
 ### Events
 
 Archive is quite long to read: You have to unzip, read tweets, read user informations, direct messages, and some other informations...
