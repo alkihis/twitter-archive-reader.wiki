@@ -228,6 +228,24 @@ event = {
 }
 ```
 
+## Reactions
+
+Since March 2020, you can send "reactions" to direct messages in Twitter.
+To access them, use the property `reactions` in a `LinkedDirectMessage`.
+
+```ts
+const msgs = archive.messages.all[0].all;
+
+for (const msg of msgs) {
+  if (msg.reactions) {
+    // This message have reactions
+    for (const reaction of msg.reactions) {
+      console.log(`For message #${msg.id}: User ID ${reaction.senderId} send the reaction ${reaction.reactionKey}.`);
+    }
+  }
+}
+```
+
 
 ## Continue
 
