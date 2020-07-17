@@ -29,4 +29,4 @@ For example: Installed an application, used an app targeted by a ad...
 At many places inside arrays and objects, you will find date-related properties.
 Those props are badly formatted and can not be parsed by `Date` in all cases.
 
-You can use static method `AdArchive.parseAdDate(date: string)` to have a correct date.
+You can use static method `TwitterHelpers.parseAdDate(date: string)` to have a correct date.
