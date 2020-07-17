@@ -6,16 +6,6 @@ Twitter keeps up to 90 days of ad-related data linked to your account in your ar
 
 In `twitter-archive-reader`, ad data is stored in `archive.ads`, with `archive` an instance of `TwitterArchive`.
 
-## Initialization
-This container is initialized only if TwitterArchive's `build_ad_archive` constructor option is set to `true`.
-If you haven't init this at construct time, you can still load it (if the ZIP is still loaded) with `.loadArchivePart({ current_ad_archive: true })`:
-
-```ts
-if (archive.is_zip_loaded) {
-  await archive.loadArchivePart({ current_ad_archive: true });
-}
-```
-
 ## Available properties
 
 - `.impressions: AdImpression[]`: Collected data about ads viewed by archive owner.
