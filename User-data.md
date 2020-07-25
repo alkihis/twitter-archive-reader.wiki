@@ -31,7 +31,7 @@ Those properties will be filled or defined only if `archive.is_gdpr === true`.
 
 ## Advanced
 
-To parse string dates available on certain properties, use the exported function `parseTwitterDate()` of the module.
+To parse string dates available on certain properties, use the exported function `TwitterHelpers.parseTwitterDate()` of the module.
 
 ### `.devices`
 
